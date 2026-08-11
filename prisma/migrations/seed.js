@@ -53,7 +53,6 @@ async function main() {
     },
   });
 
-  // 3. Imagens das postagens padrão
   await prisma.imagemPostagem.createMany({
     data: [
       {
@@ -74,7 +73,6 @@ async function main() {
     ],
   });
 
-  // 4. Postagens curtas
   const postagemCurta1 = await prisma.postagemCurta.create({
     data: {
       titulo: 'Você sabia?',
@@ -97,7 +95,6 @@ async function main() {
     },
   });
 
-  // 5. Relacionamentos N:N
   await prisma.administracaoPostagemPadrao.createMany({
     data: [
       {
