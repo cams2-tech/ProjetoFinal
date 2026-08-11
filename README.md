@@ -34,6 +34,16 @@ https://github.com/cams2-tech/ProjetoFinal/blob/main/db/Conceitual.png
 
 **Relacionamentos**: Os relacionamentos são apenas do administrador para as postagens, o administrador administra várias postagens (padrões ou curtas), uma postagem pode ser administrada por vários administradores.
 
+# Modelo Lógico e Físico
+
+## Link do schema.prisma
+https://github.com/cams2-tech/ProjetoFinal/blob/main/prima/schema.prisma
+
+## link do seed.js
+https://github.com/cams2-tech/ProjetoFinal/blob/main/prima/seed.js
+
+##
+
 
 
 
