@@ -22,7 +22,7 @@ O sistema visa facilitar o acesso a diversos conteúdos relacionados à históri
 
 # Modelo Conceitual
 
-https://i.postimg.cc/Pxjg8VMk/Conceitual.png
+https://github.com/cams2-tech/ProjetoFinal/blob/main/db/Conceitual.png
 
 ## Explicação de Entidades
 

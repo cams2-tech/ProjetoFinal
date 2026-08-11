@@ -1,0 +1,122 @@
+```prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Administrador {
+  id         String   @id @default(uuid())
+  cpf        String   @unique
+  nome       String
+  email      String   @unique
+  senha      String
+
+  criadoEm   DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  postagensPadrao      PostagemPadrao[]
+  postagensCurtas      PostagemCurta[]
+
+  administracoesPadrao AdministracaoPostagemPadrao[]
+  administracoesCurtas AdministracaoPostagemCurta[]
+}
+
+model PostagemPadrao {
+  id          String   @id @default(uuid())
+  titulo      String
+  conteudo    String
+  data        DateTime @default(now())
+  descricao   String
+
+  autorCpf    String
+  autor       Administrador @relation(
+    "AutorPostagemPadrao",
+    fields: [autorCpf],
+    references: [cpf]
+  )
+
+  imagens     ImagemPostagem[]
+
+  administradores AdministracaoPostagemPadrao[]
+
+  criadoEm    DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+}
+
+model ImagemPostagem {
+  id               String         @id @default(uuid())
+  url              String
+  ordem            Int
+
+  postagemId       String
+  postagem         PostagemPadrao @relation(
+    fields: [postagemId],
+    references: [id],
+    onDelete: Cascade
+  )
+
+  criadoEm         DateTime       @default(now())
+}
+
+model PostagemCurta {
+  id          String   @id @default(uuid())
+  titulo      String
+  conteudo    String
+  data        DateTime @default(now())
+  imagem      String
+
+  autorCpf    String
+  autor       Administrador @relation(
+    "AutorPostagemCurta",
+    fields: [autorCpf],
+    references: [cpf]
+  )
+
+  administradores AdministracaoPostagemCurta[]
+
+  criadoEm    DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+}
+
+model AdministracaoPostagemPadrao {
+  administradorId String
+  postagemId      String
+
+  administrador Administrador  @relation(
+    fields: [administradorId],
+    references: [id],
+    onDelete: Cascade
+  )
+
+  postagem      PostagemPadrao @relation(
+    fields: [postagemId],
+    references: [id],
+    onDelete: Cascade
+  )
+
+  @@id([administradorId, postagemId])
+}
+
+model AdministracaoPostagemCurta {
+  administradorId String
+  postagemId      String
+
+  administrador Administrador @relation(
+    fields: [administradorId],
+    references: [id],
+    onDelete: Cascade
+  )
+
+  postagem      PostagemCurta @relation(
+    fields: [postagemId],
+    references: [id],
+    onDelete: Cascade
+  )
+
+  @@id([administradorId, postagemId])
+}
+```
